@@ -28,9 +28,10 @@ const formatDate = (date: Date) =>
       </div>
       <div class="hero-video">
         <p>研究紹介動画 <span>東洋大学公式</span></p>
-        <div class="hero-video-frame">
-          <iframe src="https://players.brightcove.net/6162714300001/default_default/index.html?videoId=6409671581112" title="東洋大学重点研究推進プログラム 研究紹介動画" loading="lazy" allow="encrypted-media; fullscreen; picture-in-picture" allowfullscreen></iframe>
-        </div>
+        <a class="hero-video-frame" href="/news/2026-12-19-project-video/" aria-label="研究紹介動画を見る">
+          <img src="/images/project-video-thumbnail.jpg" alt="本プロジェクトの紹介VTRのサムネイル" width="1280" height="720" />
+          <span class="hero-video-play" aria-hidden="true">▶</span>
+        </a>
         <a href="https://www.toyo.ac.jp/contents/research/iri/project-24.html" target="_blank" rel="noopener noreferrer">大学公式の紹介ページを見る ↗</a>
       </div>
     </div>
@@ -114,8 +115,10 @@ const formatDate = (date: Date) =>
   .hero-video{min-width:0}
   .hero-video>p{margin:0 0 10px;font-size:14px;font-weight:600}
   .hero-video>p span{margin-left:8px;color:var(--muted);font-size:12px;font-weight:400}
-  .hero-video-frame{aspect-ratio:16/9;background:var(--ink)}
-  .hero-video-frame iframe{display:block;width:100%;height:100%;border:0}
+  .hero-video-frame{position:relative;display:block;aspect-ratio:16/9;overflow:hidden;background:var(--ink)}
+  .hero-video-frame img{display:block;width:100%;height:100%;object-fit:cover}
+  .hero-video-play{position:absolute;top:50%;left:50%;display:grid;place-items:center;width:58px;height:58px;padding-left:4px;border-radius:50%;background:rgba(255,254,250,.94);color:var(--ink);font-size:22px;transform:translate(-50%,-50%)}
+  .hero-video-frame:hover .hero-video-play,.hero-video-frame:focus-visible .hero-video-play{background:var(--white);transform:translate(-50%,-50%) scale(1.08)}
   .hero-video>a{display:inline-block;margin-top:10px;color:#55755e;font-size:13px;text-underline-offset:4px}
   .hero-kicker,.section-label{margin:0;color:var(--sage);font:700 13px var(--sans);letter-spacing:.12em}
   .home-hero h1{max-width:760px;margin:25px 0 28px;font-size:clamp(50px,6vw,78px);line-height:1.28;letter-spacing:-.04em;font-weight:600}
