@@ -26,14 +26,6 @@ const formatDate = (date: Date) =>
         <p class="hero-lead">見過ごされてきた一つひとつの違いに目を向け、<br />生命・環境・社会の新しい関係をひらきます。</p>
         <a class="hero-link" href="/about/">プロジェクトについて <span aria-hidden="true">→</span></a>
       </div>
-      <div class="hero-video">
-        <p>研究紹介動画 <span>東洋大学公式</span></p>
-        <a class="hero-video-frame" href="/news/2026-12-19-project-video/" aria-label="研究紹介動画を見る">
-          <img src="/images/project-video-thumbnail.jpg" alt="本プロジェクトの紹介VTRのサムネイル" width="1280" height="720" />
-          <span class="hero-video-play" aria-hidden="true">▶</span>
-        </a>
-        <a href="https://www.toyo.ac.jp/contents/research/iri/project-24.html" target="_blank" rel="noopener noreferrer">大学公式の紹介ページを見る ↗</a>
-      </div>
     </div>
   </section>
 
@@ -97,9 +89,6 @@ const formatDate = (date: Date) =>
     for (const eventName of ["wheel", "touchstart", "mousedown", "keydown"]) {
       window.addEventListener(eventName, cancel, { once: true, passive: true });
     }
-    const video = document.querySelector(".hero-video-frame");
-    video?.addEventListener("pointerenter", cancel, { once: true });
-    video?.addEventListener("focusin", cancel, { once: true });
     window.setTimeout(() => {
       if (!cancelled && window.scrollY < 20 && document.visibilityState === "visible") {
         vision.scrollIntoView({ behavior: "smooth", block: "start" });
@@ -111,15 +100,7 @@ const formatDate = (date: Date) =>
 
 <style>
   .home-hero{position:relative;min-height:600px;padding:120px 24px 65px;display:flex;align-items:flex-start;overflow:hidden;background:#faf8f1}
-  .hero-inner{position:relative;z-index:2;width:min(var(--content),100%);margin-inline:auto;display:grid;grid-template-columns:minmax(0,1fr) 390px;gap:36px;align-items:center}
-  .hero-video{min-width:0}
-  .hero-video>p{margin:0 0 10px;font-size:14px;font-weight:600}
-  .hero-video>p span{margin-left:8px;color:var(--muted);font-size:12px;font-weight:400}
-  .hero-video-frame{position:relative;display:block;aspect-ratio:16/9;overflow:hidden;background:var(--ink)}
-  .hero-video-frame img{display:block;width:100%;height:100%;object-fit:cover}
-  .hero-video-play{position:absolute;top:50%;left:50%;display:grid;place-items:center;width:58px;height:58px;padding-left:4px;border-radius:50%;background:rgba(255,254,250,.94);color:var(--ink);font-size:22px;transform:translate(-50%,-50%)}
-  .hero-video-frame:hover .hero-video-play,.hero-video-frame:focus-visible .hero-video-play{background:var(--white);transform:translate(-50%,-50%) scale(1.08)}
-  .hero-video>a{display:inline-block;margin-top:10px;color:#55755e;font-size:13px;text-underline-offset:4px}
+  .hero-inner{position:relative;z-index:2;width:min(var(--content),100%);margin-inline:auto}
   .hero-kicker,.section-label{margin:0;color:var(--sage);font:700 13px var(--sans);letter-spacing:.12em}
   .home-hero h1{max-width:760px;margin:25px 0 28px;font-size:clamp(50px,6vw,78px);line-height:1.28;letter-spacing:-.04em;font-weight:600}
   .home-hero h1 em{color:var(--sage);font-style:normal}
@@ -160,7 +141,6 @@ const formatDate = (date: Date) =>
   .news-card h3 a{display:flex;gap:12px;color:inherit;text-decoration:none}
   .news-card h3 a span{margin-left:auto;color:var(--sage)}
   .news-card h3 a:hover,.news-card h3 a:focus-visible{color:var(--sage)}
-  @media(max-width:1000px){.hero-inner{grid-template-columns:1fr}.hero-video{width:min(100%,560px);margin-top:30px}}
   @media(max-width:900px){.news-track{grid-template-columns:repeat(2,minmax(0,1fr))}.field-item{padding:16px}.field-title h3{font-size:16px}.field-theme{font-size:14px}}
   @media(max-width:760px){.field-list{display:flex;overflow-x:auto;scroll-snap-type:x mandatory}.field-item{flex:0 0 min(76vw,310px);scroll-snap-align:start}}
   @media(max-width:660px){.home-hero{min-height:550px;padding:110px 20px 55px;align-items:flex-start}.home-hero h1{margin-top:24px;font-size:clamp(42px,9vw,50px);line-height:1.3}.hero-lead{font-size:17px}.hero-lead br{display:none}.home-section{padding:30px 20px 38px}.vision-section{scroll-margin-top:70px}.vision-section h2{font-size:clamp(21px,6vw,31px)}.home-section-heading h2{font-size:28px}.vision-copy{margin:15px 0 18px}.vision-copy p{font-size:15px;line-height:1.6}.home-section-heading{margin-bottom:16px}.field-item{padding:14px 16px}.field-number{top:14px;right:16px;font-size:22px}.field-title>p{font-size:10px}.field-title h3{font-size:16px}.field-theme{font-size:14px}.news-track{grid-template-columns:1fr}}

@@ -21,6 +21,16 @@ import { teams } from "../data/teams";
     </div>
   </section>
 
+  <nav class="about-jump" aria-label="概要ページ内の項目">
+    <div class="about-jump-inner">
+      <a href="#message">ご挨拶</a>
+      <a href="#purpose">目的とねらい</a>
+      <a href="#framework">研究計画の概要</a>
+      <a href="#teams">研究チームの紹介</a>
+      <a href="#video">紹介動画</a>
+    </div>
+  </nav>
+
   <section id="message" class="section leader-section" aria-labelledby="message-title">
     <div class="section-container">
       <SectionHeading number="01" eyebrow="MESSAGE" title="プロジェクトリーダーからのご挨拶" id="message-title" />
@@ -84,8 +94,36 @@ import { teams } from "../data/teams";
       {teams.map((team) => <TeamSummary {...team} />)}
     </div>
   </section>
+
+  <section id="video" class="section about-video-section" aria-labelledby="video-title">
+    <div class="section-container">
+      <header class="section-heading">
+        <p class="section-meta"><span class="section-number">05</span><span class="eyebrow">PROJECT VIDEO</span></p>
+        <h2 id="video-title">紹介動画</h2>
+      </header>
+      <a class="about-video-link" href="/news/2026-12-19-project-video/" aria-label="本プロジェクトの紹介VTRを見る">
+        <img src="/images/project-video-thumbnail.jpg" alt="本プロジェクトの紹介VTRのサムネイル" width="1280" height="720" loading="lazy" />
+        <span class="about-video-play" aria-hidden="true">▶</span>
+      </a>
+      <p class="about-video-caption">東洋大学公式の研究紹介動画です。<a href="https://www.toyo.ac.jp/contents/research/iri/project-24.html" target="_blank" rel="noopener noreferrer">大学公式のプロジェクト紹介ページを見る ↗</a></p>
+    </div>
+  </section>
 </BaseLayout>
 
 <style>
   .leader-photo{display:block;width:100%;height:auto;border-radius:12px}
+  .about-jump{position:sticky;z-index:30;top:82px;padding:10px 24px;background:rgba(255,254,250,.96);border-block:1px solid var(--line);backdrop-filter:blur(12px)}
+  .about-jump-inner{width:min(var(--content),100%);margin-inline:auto;display:flex;justify-content:space-between;gap:10px}
+  .about-jump a{padding:7px 10px;color:var(--ink);font-size:14px;font-weight:600;text-decoration:none;white-space:nowrap;border-radius:4px}
+  .about-jump a:hover,.about-jump a:focus-visible{background:var(--green-white);color:#55755e}
+  .about-jump~.section{scroll-margin-top:145px}
+  .about-video-section{background:var(--white)}
+  .about-video-link{position:relative;display:block;width:min(700px,100%);aspect-ratio:16/9;overflow:hidden;background:var(--ink)}
+  .about-video-link img{display:block;width:100%;height:100%;object-fit:cover}
+  .about-video-play{position:absolute;top:50%;left:50%;display:grid;place-items:center;width:64px;height:64px;padding-left:4px;border-radius:50%;background:rgba(255,254,250,.94);color:var(--ink);font-size:25px;transform:translate(-50%,-50%)}
+  .about-video-link:hover .about-video-play,.about-video-link:focus-visible .about-video-play{transform:translate(-50%,-50%) scale(1.08)}
+  .about-video-caption{margin:14px 0 0;font-size:15px;color:var(--muted)}
+  .about-video-caption a{margin-left:8px;color:#55755e;text-underline-offset:4px}
+  @media(max-width:860px){.about-jump{top:70px}.about-jump-inner{justify-content:flex-start;overflow-x:auto;scrollbar-width:thin}}
+  @media(max-width:660px){.about-jump{padding:8px 20px}.about-jump a{font-size:13px}.about-jump~.section{scroll-margin-top:125px}.about-video-play{width:54px;height:54px;font-size:21px}.about-video-caption a{display:block;margin:4px 0 0}}
 </style>
