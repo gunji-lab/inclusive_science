@@ -23,7 +23,7 @@ export const teams = [
     id: "society-implementation",
     number: "03",
     labelEn: "SOCIETY & IMPLEMENTATION",
-    name: "社会科学研究（実装化）グループ",
+    name: "社会科学研究・実装化グループ",
     theme: "「いのち」の調和を目指す",
     summary:
       "多様性・包摂性についての哲学を基盤として、個人の特性と社会環境との関係を多角的に研究します。生命科学などから得られた多様性の知見を社会へとつなぎ、違いを尊重し、ともに活かす社会を実現するための実装基盤を構築します。",
